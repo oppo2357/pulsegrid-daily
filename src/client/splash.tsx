@@ -37,7 +37,13 @@ export const Splash = () => {
     [puzzle]
   );
 
-  const username = state?.username ?? context.username ?? 'player';
+  let devvitUser: string | undefined;
+  try {
+    devvitUser = (context as { username?: string } | undefined)?.username;
+  } catch {
+    devvitUser = undefined;
+  }
+  const username = state?.username ?? devvitUser ?? 'player';
 
   return (
     <div className="min-h-screen w-full bg-[#070d19] text-slate-100 flex flex-col items-center justify-center px-4 py-5">
